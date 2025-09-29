@@ -1,0 +1,20 @@
+Respuestas Conceptuales
+¿Por qué hashear contraseñas?
+
+- Seguridad: si la base de datos se filtra, las contraseñas no quedan en texto plano.
+
+- Unidireccionalidad: el hash no puede revertirse fácilmente.
+
+- Buenas prácticas: reduce el riesgo de robo de cuentas incluso si la base es comprometida.
+
+- Defensa legal: demuestra cumplimiento de normas de protección de datos (ej. GDPR).
+
+Ventajas de usar SQLite en este proyecto
+
+- Ligero y simple: no requiere instalar un servidor de base de datos.
+
+- Portátil: la base es un único archivo (usuarios.db) que se mueve fácilmente.
+
+- Ideal para prototipos o prácticas: suficiente para proyectos chicos y educativos.
+
+- Integración nativa en Python: no se necesitan librerías externas, viene incluido en la librería estándar.

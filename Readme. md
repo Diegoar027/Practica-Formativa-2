@@ -1,0 +1,67 @@
+# API Flask - Registro de Usuarios, Login y Tareas
+
+- Registro POST /registro (recibe JSON, guarda usuario + contraseña hasheada).
+
+- Login POST /login (recibe JSON, valida, setea sesión en cookie firmada).
+
+- Recurso protegido GET /tareas (devuelve HTML de bienvenida solo si hay sesión).
+
+- Logout GET /logout (elimina la sesión)
+
+
+## Requisitos
+
+
+- Python 3.8+
+- pip
+
+
+## Instalación rápida
+
+
+1. Clonar/copiar los archivos `server.py` en una carpeta.
+
+
+2. Crear un entorno virtual (opcional pero recomendado):
+
+
+```bash
+python -m venv venv
+source venv/bin/activate # Linux / macOS
+venv\Scripts\activate # Windows (PowerShell o CMD)
+
+Instalación
+
+1) Instalación
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+pip install flask werkzeug
+2) Comandos usados en las terminales
+#Comando en terminal Servidor
+
+python servidor.py
+
+# Comandos en terminal del cliente
+
+# Registro
+curl -s -X POST http://127.0.0.1:5000/registro \
+  -H "Content-Type: application/json" \
+  -d '{"usuario":"nombre","contrase\u00f1a":"1234"}'
+
+# Login y guarda cookies en cookiejar.txt
+curl -s -X POST http://127.0.0.1:5000/login \
+  -H "Content-Type: application/json" \
+  -d '{"usuario":"nombre","contrase\u00f1a":"1234"}' \
+  -c cookiejar.txt
+
+# Acceder a /tareas (usa cookie)
+curl -i http://127.0.0.1:5000/tareas -b cookiejar.txt
+
+# Logout (lee y ESCRIBE cookiejar actualizado)
+curl -i http://127.0.0.1:5000/logout -b cookiejar.txt -c cookiejar.txt
+
+# Chequeo de logout intentando acceder a /tareas 
+curl -i http://127.0.0.1:5000/tareas -b cookiejar.txt
